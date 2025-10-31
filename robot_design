@@ -1,0 +1,1850 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="urfd">
+  <link
+    name="chase">
+    <inertial>
+      <origin
+        xyz="0.033451 0.00049381 0.053304"
+        rpy="0 0 0" />
+      <mass
+        value="4.5" />
+      <inertia
+        ixx="0.1049"
+        ixy="3.4401E-06"
+        ixz="0.0087029"
+        iyy="0.22427"
+        iyz="-6.2814E-08"
+        izz="0.26495" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/chase.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/chase.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="lidar">
+    <inertial>
+      <origin
+        xyz="-0.072387 -0.0020424 -0.13778"
+        rpy="0 0 0" />
+      <mass
+        value="0.175" />
+      <inertia
+        ixx="0.10125"
+        ixy="1.6429E-07"
+        ixz="0.0084373"
+        iyy="0.18895"
+        iyz="-2.907E-08"
+        izz="0.23231" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/lidar.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.027451 0 0.81176 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/lidar.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="LIDAR"
+    type="continuous">
+    <origin
+      xyz="0.10205 0.002 0.1985"
+      rpy="0 0 0" />
+    <parent
+      link="chase" />
+    <child
+      link="lidar" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="0.2"
+      velocity="36.65" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="right_arm">
+    <inertial>
+      <origin
+        xyz="-0.029594 -0.00083413 0.144"
+        rpy="0 0 0" />
+      <mass
+        value="0.15" />
+      <inertia
+        ixx="0.10188"
+        ixy="-0.0084373"
+        ixz="-6.2071E-08"
+        iyy="0.23293"
+        iyz="6.2071E-08"
+        izz="0.18904" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_arm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_arm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rocker_arm_r"
+    type="continuous">
+    <origin
+      xyz="0.061347 -0.15 0.05"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="chase" />
+    <child
+      link="right_arm" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="right_balancer">
+    <inertial>
+      <origin
+        xyz="-0.074331 -0.0099973 -0.0025"
+        rpy="0 0 0" />
+      <mass
+        value="0.01" />
+      <inertia
+        ixx="3.4214E-07"
+        ixy="-1.9477E-06"
+        ixz="6.718E-21"
+        iyy="1.4562E-05"
+        iyz="8.9824E-22"
+        izz="1.4872E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_balancer.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_balancer.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="balancer bottom"
+    type="continuous">
+    <origin
+      xyz="0 0.11017 0.005"
+      rpy="1.5708 0 0" />
+    <parent
+      link="right_arm" />
+    <child
+      link="right_balancer" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="right">
+    <inertial>
+      <origin
+        xyz="0.14305 0.036969 0.05469"
+        rpy="0 0 0" />
+      <mass
+        value="0.02" />
+      <inertia
+        ixx="0.0020014"
+        ixy="3.3559E-06"
+        ixz="0.00013269"
+        iyy="0.017664"
+        iyz="1.3149E-20"
+        izz="0.016507" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_linkage"
+    type="revolute">
+    <origin
+      xyz="-0.14866 -0.019995 0"
+      rpy="0 0 0" />
+    <parent
+      link="right_balancer" />
+    <child
+      link="right" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="balancer">
+    <inertial>
+      <origin
+        xyz="0.0745918965567323 0.00265259327976963 -0.00595083997752421"
+        rpy="0 0 0" />
+      <mass
+        value="0.0152199114857514" />
+      <inertia
+        ixx="4.80013782794857E-07"
+        ixy="-1.02716266014371E-06"
+        ixz="9.52112009798883E-21"
+        iyy="2.93276774094066E-05"
+        iyz="3.32303107321589E-22"
+        izz="2.97442748943442E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/balancer.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/balancer.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="balancer"
+    type="revolute">
+    <origin
+      xyz="-0.0013386 0.16499 0.0041703"
+      rpy="0 0 0" />
+    <parent
+      link="right" />
+    <child
+      link="balancer" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="right_motor_back">
+    <inertial>
+      <origin
+        xyz="0.3383 -0.12475 -0.085"
+        rpy="0 0 0" />
+      <mass
+        value="0.9" />
+      <inertia
+        ixx="0.0015826"
+        ixy="-0.00013269"
+        ixz="-2.0021E-20"
+        iyy="0.016083"
+        iyz="-1.5171E-20"
+        izz="0.017659" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_motor_back.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_motor_back.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="r_rear_motor"
+    type="fixed">
+    <origin
+      xyz="-0.32477 0.17393 0.09"
+      rpy="0 0 0" />
+    <parent
+      link="right_arm" />
+    <child
+      link="right_motor_back" />
+    <axis
+      xyz="0 0 0" />
+    <mimic
+      joint=""
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="right_b_wheel">
+    <inertial>
+      <origin
+        xyz="-2.0037E-06 2.0037E-06 0.12448"
+        rpy="0 0 0" />
+      <mass
+        value="0.5" />
+      <inertia
+        ixx="0.00032433"
+        ixy="-1.0425E-09"
+        ixz="-3.1035E-08"
+        iyy="0.00032433"
+        iyz="3.1035E-08"
+        izz="5.2236E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_b_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_b_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="r_b_w"
+    type="continuous">
+    <origin
+      xyz="0 0 -0.19"
+      rpy="0 0 0" />
+    <parent
+      link="right_motor_back" />
+    <child
+      link="right_b_wheel" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="14.72"
+      velocity="38.7" />
+    <dynamics
+      damping="0.1"
+      friction="0.5" />
+    <mimic
+      joint=""
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="right_motor_f">
+    <inertial>
+      <origin
+        xyz="-0.3617 -0.12475 -0.085"
+        rpy="0 0 0" />
+      <mass
+        value="0.9" />
+      <inertia
+        ixx="0.0015826"
+        ixy="-0.00013269"
+        ixz="-2.0575E-20"
+        iyy="0.016083"
+        iyz="-1.5268E-20"
+        izz="0.017659" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_motor_f.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_motor_f.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="r_front_motor"
+    type="fixed">
+    <origin
+      xyz="0.37523 0.17393 0.09"
+      rpy="0 0 0" />
+    <parent
+      link="right_arm" />
+    <child
+      link="right_motor_f" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="right_wheel_f">
+    <inertial>
+      <origin
+        xyz="-2.0037E-06 2.0037E-06 0.12448"
+        rpy="0 0 0" />
+      <mass
+        value="0.5" />
+      <inertia
+        ixx="0.00032433"
+        ixy="-1.0425E-09"
+        ixz="-3.1035E-08"
+        iyy="0.00032433"
+        iyz="3.1035E-08"
+        izz="5.2236E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_wheel_f.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_wheel_f.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="r_w_f"
+    type="continuous">
+    <origin
+      xyz="0 0 -0.19"
+      rpy="0 0 0" />
+    <parent
+      link="right_motor_f" />
+    <child
+      link="right_wheel_f" />
+    <axis
+      xyz="0 0 0" />
+    <limit
+      effort="14.72"
+      velocity="38.7" />
+    <dynamics
+      damping="0.1"
+      friction="0.5" />
+  </joint>
+  <link
+    name="left_arm">
+    <inertial>
+      <origin
+        xyz="-0.030713 -0.0096797 -0.16061"
+        rpy="0 0 0" />
+      <mass
+        value="0.15" />
+      <inertia
+        ixx="0.10123"
+        ixy="-0.0084373"
+        ixz="-4.2572E-18"
+        iyy="0.23228"
+        iyz="-3.6095E-18"
+        izz="0.18893" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_arm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_arm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_rocker_arm"
+    type="continuous">
+    <origin
+      xyz="0.059715 0.16061 0.049927"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="chase" />
+    <child
+      link="left_arm" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="left_arm_connector">
+    <inertial>
+      <origin
+        xyz="0.012013 8.0503E-05 0.058415"
+        rpy="0 0 0" />
+      <mass
+        value="0.05" />
+      <inertia
+        ixx="0.0015828"
+        ixy="9.2057E-07"
+        ixz="0.00013269"
+        iyy="0.017674"
+        iyz="1.7332E-20"
+        izz="0.016098" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_arm_connector.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_arm_connector.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_a_c"
+    type="continuous">
+    <origin
+      xyz="0 0.10866 -0.005"
+      rpy="1.5708 0 0" />
+    <parent
+      link="left_arm" />
+    <child
+      link="left_arm_connector" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="left_linkage">
+    <inertial>
+      <origin
+        xyz="0.0068972 -0.14616 0.0047737"
+        rpy="0 0 0" />
+      <mass
+        value="0.05" />
+      <inertia
+        ixx="0.00041892"
+        ixy="4.2765E-06"
+        ixz="6.3557E-21"
+        iyy="1.9923E-05"
+        iyz="-1.8668E-21"
+        izz="0.00043847" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_linkage.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_linkage.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lef_pin"
+    type="revolute">
+    <origin
+      xyz="-0.14671 0.0091965 0"
+      rpy="0 0 0" />
+    <parent
+      link="left_arm_connector" />
+    <child
+      link="left_linkage" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="balancer_center">
+    <inertial>
+      <origin
+        xyz="0.074592 0.0026526 -0.0059508"
+        rpy="0 0 0" />
+      <mass
+        value="0.07" />
+      <inertia
+        ixx="4.8001E-07"
+        ixy="-1.0272E-06"
+        ixz="9.5211E-21"
+        iyy="2.9328E-05"
+        iyz="3.323E-22"
+        izz="2.9744E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/balancer_center.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/balancer_center.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="c_b"
+    type="continuous">
+    <origin
+      xyz="-0.0016555 -0.16481 0.0027314"
+      rpy="0 0 0" />
+    <parent
+      link="left_linkage" />
+    <child
+      link="balancer_center" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="left_motor_b">
+    <inertial>
+      <origin
+        xyz="0.3383 -0.12475 0.085"
+        rpy="0 0 0" />
+      <mass
+        value="0.9" />
+      <inertia
+        ixx="0.0015826"
+        ixy="-0.00013269"
+        ixz="-1.674E-20"
+        iyy="0.016083"
+        iyz="-1.6625E-20"
+        izz="0.017659" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_motor_b.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_motor_b.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="_l_m_b"
+    type="fixed">
+    <origin
+      xyz="-0.32477 0.17393 -0.09"
+      rpy="0 0 0" />
+    <parent
+      link="left_arm" />
+    <child
+      link="left_motor_b" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="lwft_wheel_b">
+    <inertial>
+      <origin
+        xyz="2.6184E-06 1.0834E-06 -0.12448"
+        rpy="0 0 0" />
+      <mass
+        value="0.5" />
+      <inertia
+        ixx="0.00032433"
+        ixy="7.3658E-10"
+        ixz="-4.0556E-08"
+        iyy="0.00032433"
+        iyz="-1.678E-08"
+        izz="5.2236E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/lwft_wheel_b.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/lwft_wheel_b.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_w_b"
+    type="continuous">
+    <origin
+      xyz="0 0 0.19"
+      rpy="0 0 0" />
+    <parent
+      link="left_motor_b" />
+    <child
+      link="lwft_wheel_b" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="1.472"
+      velocity="38.7" />
+    <dynamics
+      damping="0.1"
+      friction="0.5" />
+  </joint>
+  <link
+    name="left_motor_f">
+    <inertial>
+      <origin
+        xyz="-0.3617 -0.12475 0.085"
+        rpy="0 0 0" />
+      <mass
+        value="0.9" />
+      <inertia
+        ixx="0.0015826"
+        ixy="-0.00013269"
+        ixz="-1.674E-20"
+        iyy="0.016083"
+        iyz="-1.6625E-20"
+        izz="0.017659" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_motor_f.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_motor_f.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_m_f"
+    type="fixed">
+    <origin
+      xyz="0.37523 0.17393 -0.09"
+      rpy="0 0 0" />
+    <parent
+      link="left_arm" />
+    <child
+      link="left_motor_f" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="left_wheel_f">
+    <inertial>
+      <origin
+        xyz="2.6184E-06 1.0834E-06 -0.12448"
+        rpy="0 0 0" />
+      <mass
+        value="0.5" />
+      <inertia
+        ixx="0.00032433"
+        ixy="7.3658E-10"
+        ixz="-4.0556E-08"
+        iyy="0.00032433"
+        iyz="-1.678E-08"
+        izz="5.2236E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_wheel_f.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_wheel_f.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_w_f"
+    type="continuous">
+    <origin
+      xyz="0 0 0.19"
+      rpy="0 0 0" />
+    <parent
+      link="left_motor_f" />
+    <child
+      link="left_wheel_f" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="1.472"
+      velocity="38.7" />
+    <dynamics
+      damping="0.1"
+      friction="0.2" />
+  </joint>
+  <link
+    name="center_balancer">
+    <inertial>
+      <origin
+        xyz="0.11758 4.8638E-06 0.11538"
+        rpy="0 0 0" />
+      <mass
+        value="0.75" />
+      <inertia
+        ixx="0.10123"
+        ixy="-1.0272E-06"
+        ixz="0.0084373"
+        iyy="0.18896"
+        iyz="3.7939E-18"
+        izz="0.23231" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/center_balancer.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/center_balancer.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="balancer_center"
+    type="continuous">
+    <origin
+      xyz="-0.088653 0 -0.056"
+      rpy="0 0 0" />
+    <parent
+      link="chase" />
+    <child
+      link="center_balancer" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="left_balancer_linkage">
+    <inertial>
+      <origin
+        xyz="0.0068972 -0.14616 0.0047737"
+        rpy="0 0 0" />
+      <mass
+        value="0.075" />
+      <inertia
+        ixx="0.00041892"
+        ixy="4.2765E-06"
+        ixz="6.3557E-21"
+        iyy="1.9923E-05"
+        iyz="-1.8668E-21"
+        izz="0.00043847" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_balancer_linkage.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_balancer_linkage.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_b_l"
+    type="continuous">
+    <origin
+      xyz="0.0016555 0.16481 -0.0027314"
+      rpy="0 0 0" />
+    <parent
+      link="center_balancer" />
+    <child
+      link="left_balancer_linkage" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="right_balancer_linkage">
+    <inertial>
+      <origin
+        xyz="0.0074649 0.14696 0.0060453"
+        rpy="0 0 0" />
+      <mass
+        value="0.075" />
+      <inertia
+        ixx="0.00041913"
+        ixy="1.4082E-06"
+        ixz="8.9481E-21"
+        iyy="1.9718E-05"
+        iyz="-1.1242E-21"
+        izz="0.00043847" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_balancer_linkage.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right_balancer_linkage.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="r_b_l"
+    type="continuous">
+    <origin
+      xyz="0.0013386 -0.16499 -0.0041703"
+      rpy="0 0 0" />
+    <parent
+      link="center_balancer" />
+    <child
+      link="right_balancer_linkage" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="linar_actuator_top_clamp">
+    <inertial>
+      <origin
+        xyz="-0.12689 -0.0012518 -0.060347"
+        rpy="0 0 0" />
+      <mass
+        value="0.2" />
+      <inertia
+        ixx="0.10156"
+        ixy="2.6298E-12"
+        ixz="0.008632"
+        iyy="0.18979"
+        iyz="-2.9465E-12"
+        izz="0.2329" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linar_actuator_top_clamp.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linar_actuator_top_clamp.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="linear_top_clamp"
+    type="fixed">
+    <origin
+      xyz="0.16603 0.0013066 0.12108"
+      rpy="0 0 0" />
+    <parent
+      link="chase" />
+    <child
+      link="linar_actuator_top_clamp" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="linear_actuator">
+    <inertial>
+      <origin
+        xyz="-0.030922 -0.0003646 -0.025278"
+        rpy="0 0 0" />
+      <mass
+        value="0.8" />
+      <inertia
+        ixx="7.7516E-06"
+        ixy="6.5648E-08"
+        ixz="3.7208E-06"
+        iyy="1.5163E-05"
+        iyz="-2.549E-08"
+        izz="1.1603E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_actuator.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_actuator.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_a"
+    type="continuous">
+    <origin
+      xyz="0.12996 0 -0.020562"
+      rpy="0 0 0" />
+    <parent
+      link="linar_actuator_top_clamp" />
+    <child
+      link="linear_actuator" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="linear_piston">
+    <inertial>
+      <origin
+        xyz="-0.061762 6.0261E-05 0.041296"
+        rpy="0 0 0" />
+      <mass
+        value="0.1" />
+      <inertia
+        ixx="0.00033177"
+        ixy="2.0988E-12"
+        ixz="0.00019468"
+        iyy="0.00085511"
+        iyz="-2.8325E-12"
+        izz="0.00062522" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_piston.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_piston.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_pist"
+    type="prismatic">
+    <origin
+      xyz="0.036243 0 -0.056131"
+      rpy="0 0 0" />
+    <parent
+      link="linear_actuator" />
+    <child
+      link="linear_piston" />
+    <axis
+      xyz="0.92848 0 -0.37139" />
+    <limit
+      lower="0"
+      upper="0.05"
+      effort="1000"
+      velocity="0.012" />
+    <dynamics
+      damping="50"
+      friction="20" />
+    <safety_controller
+      soft_upper_limit="0.048"
+      soft_lower_limit="0.002"
+      k_velocity="0" />
+  </joint>
+  <link
+    name="linear_rod">
+    <inertial>
+      <origin
+        xyz="0.033636 0.016631 -0.0077608"
+        rpy="0 0 0" />
+      <mass
+        value="0.01" />
+      <inertia
+        ixx="0.00035094"
+        ixy="-0.00089322"
+        ixz="9.4809E-13"
+        iyy="0.0030498"
+        iyz="4.2392E-13"
+        izz="0.0033985" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_rod.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_rod.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="linear_clamp_pin"
+    type="revolute">
+    <origin
+      xyz="0.025399 0.0057011 -0.01016"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="linear_piston" />
+    <child
+      link="linear_rod" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="linear_bucket_clamp">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.5" />
+      <inertia
+        ixx="0"
+        ixy="0"
+        ixz="0"
+        iyy="0"
+        iyz="0"
+        izz="0" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_bucket_clamp.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_bucket_clamp.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="linear_clamp"
+    type="fixed">
+    <origin
+      xyz="0.18142 -0.001 0.006"
+      rpy="0 0 0" />
+    <parent
+      link="chase" />
+    <child
+      link="linear_bucket_clamp" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="linear_clamp_pin">
+    <inertial>
+      <origin
+        xyz="0.16792 0.020431 -0.00099993"
+        rpy="0 0 0" />
+      <mass
+        value="0.01" />
+      <inertia
+        ixx="0.00042086"
+        ixy="-0.00088969"
+        ixz="7.4612E-21"
+        iyy="0.0031145"
+        iyz="1.3305E-20"
+        izz="0.0033993" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_clamp_pin.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/linear_clamp_pin.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="l_c_r"
+    type="continuous">
+    <origin
+      xyz="0.0099277 0.00099993 0.028"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="linear_bucket_clamp" />
+    <child
+      link="linear_clamp_pin" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="right__buck_arm">
+    <inertial>
+      <origin
+        xyz="0.19351 0.023297 0.062171"
+        rpy="0 0 0" />
+      <mass
+        value="0.15" />
+      <inertia
+        ixx="0.00055531"
+        ixy="-4.1286E-05"
+        ixz="-1.0738E-12"
+        iyy="0.00064663"
+        iyz="-9.5018E-14"
+        izz="0.00040987" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right__buck_arm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/right__buck_arm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="r_a"
+    type="continuous">
+    <origin
+      xyz="0.20682 0.019534 -0.063"
+      rpy="0 0 0" />
+    <parent
+      link="linear_clamp_pin" />
+    <child
+      link="right__buck_arm" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="bucket_motor">
+    <inertial>
+      <origin
+        xyz="-0.057722 -0.0094728 0.080494"
+        rpy="0 0 0" />
+      <mass
+        value="0.3" />
+      <inertia
+        ixx="0.00071727"
+        ixy="-0.00048651"
+        ixz="-1.3983E-20"
+        iyy="0.0021551"
+        iyz="3.2916E-19"
+        izz="0.0021045" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/bucket_motor.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/bucket_motor.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="bucket_worm_gear"
+    type="fixed">
+    <origin
+      xyz="0.19819 0.026511 -0.037266"
+      rpy="0 0 0" />
+    <parent
+      link="right__buck_arm" />
+    <child
+      link="bucket_motor" />
+    <axis
+      xyz="0 0 0" />
+    <limit
+      effort="0.588"
+      velocity="8.378" />
+    <dynamics
+      damping="0.1"
+      friction="0.5" />
+  </joint>
+  <link
+    name="bucket">
+    <inertial>
+      <origin
+        xyz="-0.18993 -0.051882 3.9968E-14"
+        rpy="0 0 0" />
+      <mass
+        value="0.15" />
+      <inertia
+        ixx="0.00034875"
+        ixy="-0.00089045"
+        ixz="-2.0632E-21"
+        iyy="0.0030418"
+        iyz="8.1096E-22"
+        izz="0.0033894" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/bucket.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/bucket.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="bucket"
+    type="revolute">
+    <origin
+      xyz="-0.0082531 0.025371 0.099266"
+      rpy="0 0 0" />
+    <parent
+      link="bucket_motor" />
+    <child
+      link="bucket" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.588"
+      velocity="8.378" />
+    <dynamics
+      damping="0.1"
+      friction="0.5" />
+  </joint>
+  <link
+    name="left_arm_bucket">
+    <inertial>
+      <origin
+        xyz="0.19351 0.023297 -0.061829"
+        rpy="0 0 0" />
+      <mass
+        value="0.15" />
+      <inertia
+        ixx="0.00055531"
+        ixy="-4.1286E-05"
+        ixz="-1.0738E-12"
+        iyy="0.00064663"
+        iyz="-9.5018E-14"
+        izz="0.00040987" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_arm_bucket.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/left_arm_bucket.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="bucket_left_arm"
+    type="continuous">
+    <origin
+      xyz="0.20682 0.019534 0.061"
+      rpy="0 0 0" />
+    <parent
+      link="linear_clamp_pin" />
+    <child
+      link="left_arm_bucket" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="0.2"
+      velocity="20" />
+    <dynamics
+      damping="0.01" />
+  </joint>
+  <link
+    name="bucket_left">
+    <inertial>
+      <origin
+        xyz="-0.18993 -0.051882 3.9968E-14"
+        rpy="0 0 0" />
+      <mass
+        value="0.15" />
+      <inertia
+        ixx="0.00034875"
+        ixy="-0.00089045"
+        ixz="-2.0622E-21"
+        iyy="0.0030418"
+        iyz="8.1139E-22"
+        izz="0.0033894" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/bucket_left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urfd/meshes/bucket_left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="bucket_left"
+    type="revolute">
+    <origin
+      xyz="0.18993 0.051882 -0.062"
+      rpy="0 0 0" />
+    <parent
+      link="left_arm_bucket" />
+    <child
+      link="bucket_left" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0.588"
+      velocity="8.378" />
+    <dynamics
+      damping="0.1"
+      friction="0.5" />
+  </joint>
+</robot>
